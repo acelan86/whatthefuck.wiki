@@ -69,7 +69,5 @@ sinaads是用来支持sina统一商业广告的展现的脚本，主要实现通
 ![](https://raw.github.com/acelan86/sinaads/master/doc/images/CB311CD4-9097-4BA5-BC74-FEA68E0299CF.png)
 
 ### 主要流程
-
-
+![](https://raw.github.com/acelan86/sinaads/master/doc/images/BF4D2768-DCA3-4CD7-AF97-31DA543B8AF9.png)
 ### 接口数据
-
