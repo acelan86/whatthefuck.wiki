@@ -65,8 +65,10 @@ sinaads是用来支持sina统一商业广告的展现的脚本，主要实现通
 ```
 如果你想了解当前广告执行的详细过程，或者看到抛出的异常，在广告页面的url后面添加__sinaadToolkitDebug__参数即可
 * ie7及以下，你可以看到下面的信息
+
 ![](https://raw.github.com/acelan86/sinaads/master/doc/images/KS{X8{1CII3022E~7{YJ4T6.jpg)
 * 其他浏览器你可以在控制台中看到信息
+
 ![](https://raw.github.com/acelan86/sinaads/master/doc/images/CB311CD4-9097-4BA5-BC74-FEA68E0299CF.png)
 
 ### 主要流程
