@@ -149,7 +149,7 @@ sinaads支持以下几种类型的广告素材
 
 所以，sinaads创建的普通标准广告位都是存在于iframe中的，这个沙箱方法被提供在sinaadToolkit中（见sinaadToolkit.sandbox.create(....)）。
 
-## sinaads曝光的实现方案
+### sinaads曝光的实现方案
 sinaads的曝光监测链接通过接口中content.pv传递给前端。
 上文中提到每个广告都是存在于自建的iframe中，因此，pv的实现方案如下：
 
