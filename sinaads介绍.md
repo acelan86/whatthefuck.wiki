@@ -146,6 +146,10 @@ sinaads的曝光监测链接通过接口中content.pv传递给前端。
 * 遍历pv数组，将每个pv拼装成html片段`'<iframe src="pv1"></iframe><iframe src="pv2"></iframe>....'`
 * 在创建沙箱的同时，将pv片段和广告内容一同放入iframe的contentbody中，实现pv曝光的发送
 
+> 注：见`sinaadToolkit.monitor.createImpressMonitor(pvs)`方法
+
+> 需要注意的是，此处的曝光监测链接都是同步发出，并不是进行二跳
+
 ### sinaads点击监测的实现方案
 sinaads的点击监测链接通过接口中的content.monitor传递给前端，并且，约定，只有提供了落地页content.link字段的广告才进行监测链接。
 在上文提到的几种类型广告中：
@@ -157,3 +161,9 @@ sinaads的点击监测链接通过接口中的content.monitor传递给前端，�
 其他类型素材暂不支持点击监测。
 
 > 注意：adbox虽然也属于url的一种，但由于adbox素材自身有对外接口实现点击监测，因此它的点击监测是可以实现的，具体见https://github.com/acelan86/pandora/wiki/%E6%B8%B2%E6%9F%93%E5%BC%95%E6%93%8E%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E#%E6%8A%95%E6%94%BE%E5%B9%BF%E5%91%8A%E8%AF%B4%E6%98%8E
+
+其中，monitorCode通过`sinaadToolkit.monitor.createClickMonitor(type, monitor)`方法生成, 做法如下：
+* 对于图片，文字，flash类型广告，生成的监测字符串为`sinaadToolkit.sio.log(monitorurl)`，这个字符串被放在onclick中随点击事件执行
+* 对于adbox素材，生成的监测字符串为`api_exu=monitorurl`, 这个字符串被放在iframe的name字段中，随后由adbox自身监测脚本接管，完成点击监测的发送
+
+> 需要注意的是，此处的monitor监测链接都是同步发出，并不是进行二跳
