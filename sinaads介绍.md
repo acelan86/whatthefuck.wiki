@@ -65,9 +65,40 @@ sinaads是用来支持sina统一商业广告的展现的脚本，主要实现通
 ```
 如果你想了解当前广告执行的详细过程，或者看到抛出的异常，在广告页面的url后面添加__sinaadToolkitDebug__参数即可
 * ie7及以下，你可以看到下面的信息
+![](https://raw.github.com/acelan86/sinaads/master/doc/images/KS{X8{1CII3022E~7{YJ4T6.jpg)
 * 其他浏览器你可以在控制台中看到信息
 ![](https://raw.github.com/acelan86/sinaads/master/doc/images/CB311CD4-9097-4BA5-BC74-FEA68E0299CF.png)
 
 ### 主要流程
 ![](https://raw.github.com/acelan86/sinaads/master/doc/images/BF4D2768-DCA3-4CD7-AF97-31DA543B8AF9.png)
 ### 接口数据
+请求接口
+```text
+http://sax.sina.com.cn/impress?
+    rotate_count=0&   //轮播数，递增种子
+    adunitid=PDPS000000005564,PDPS000000001111& //pdps，一个或多个
+    TIMESTAMP=1373868393016&   //时间戳
+    referral=http%3A%2F%2Fsports.sina.com.cn%2F&  //广告所在页面
+    tgkw=%2F%2F&     //关键词定向，用逗号分割
+    tgentry=%2F%2F&  //入口定向
+    tgtpl=%2F%2F     //模板定向
+```
+响应接口
+```json
+{
+    "type" : "kl", //kl-跨栏 lmt-流媒体 sc-视窗 hzh-画中画 tl-通栏 jx-矩形 dtl-短通栏 an-按钮 wzl-文字链
+    "content" : [
+      {
+        "src" : ["url1", "url2", "url3"],
+        "link" : ["link1", "link2", "link3"],
+        "type" : "url", //url, html, js, image, flash, text
+        "pv" : ["pv1", "pv2", "pv3"],
+        "monitor" : ["monitor1", "monitor2", "monitor3"]
+      },
+      ...
+    ],
+    "mapUrl" : ["mapping1", "mapping2", "mapping3"],
+    "id" : "pdps code",
+    "size" : "width*height"
+}
+````
