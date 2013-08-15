@@ -71,6 +71,16 @@ sinaads是用来支持sina统一商业广告的展现的脚本，主要实现通
 
 ### 主要流程
 ![](https://raw.github.com/acelan86/sinaads/master/doc/images/BF4D2768-DCA3-4CD7-AF97-31DA543B8AF9.png)
+
+* 进入广告页面，如果js在head中声明，此时开始载入js
+* 如果有需要预先批量加载的数据，此时声明sinaadPerloadData（这时候js可能还在载入中）
+* 此时遇到广告位声明，即sinaads.push语句（这时候js可能还在载入中，此时sinaads是一个数组）
+* 当js加载完毕后，判断是否有需要预先批量加载的数据声明，即sinaadPerloadData数组不为空，如果有，开始加载数据，没有，直接执行下一步
+* 数据加载完毕或者无需加载数据，此时进入初始化流程，判断sinaads数组是否不为空（即，在js开始加载到加载完成的这段时间内，遇到了广告位声明），如果有，遍历sinaads数组，执行广告渲染方法_init, 如果没有，将sinaads重置成对象，并声明sinaads.push为渲染方法_init.(这里是关键所在)
+* 进入渲染广告流程_init, 从页面上获取未完成的sinaads的广告标签，取得psps码，如果此pdps码的数据已经存在，则直接进入广告展现render，如果没有，进入该pdps的加载数据流程，完成后继续广告展现render
+* 当js加载完成后，sinaads.push已经被重置成_init方法，此时如果继续遇到广告位声明，即sinaads.push语句，将立即进入上面的广告渲染流程_init
+* 知道页面加载完毕，不存在没有渲染的广告位为止
+
 ### 接口数据
 请求接口
 ```text
