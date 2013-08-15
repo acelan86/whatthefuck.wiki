@@ -23,6 +23,57 @@ sinaads是用来支持sina统一商业广告的展现的脚本，主要实现通
 
 
 
+## sinaads渲染广告内容的实现方案
+sinaads支持以下几种类型的广告素材
+* 图片image
+* flash
+* 文字text
+* 资源地址url
+* 代码片段html
+* 脚本地址js
+* adbox素材
+
+其中：
+* 图片素材可以简单通过<img src="img url" />展现
+* flash素材可以通过<embed>或<object>展现
+* 文字可以简单通过<span>text</span>展现
+* 资源地址可以通过<iframe src="url"></iframe>展现
+* adbox素材同资源地址
+
+但是，对于代码片段，如果直接使用innerHTML = html片段的方式填充，可能会造成html片段中的样式，或者所包含的script脚本与页面冲突，因此不能直接填充，而对于js脚本地址类资源，也同样存在上述两个问题。js直接添加在head中还会造成一定的安全隐患。
+另外，如果js或者html片段中有document.write的方法，还可能会造成已经完成加载的页面被写成空白。
+
+因此，为了保证广告能正常展现，而且对主页面没有其他的影响，sinaads使用了沙箱（sandbox）的概念，将以上5中类型的素材都当作html片段来处理，即：
+* 图片资源拼装成 '<img src="img url"/>'
+* flash资源通过创建'<embed>'或'<object>'片段展现
+* 文字拼装成'<span>text</span>'
+* url拼装成'<iframe src="url"></iframe>'
+* html片段直接使用
+* js拼装成'<script src="js"></script>'
+* adbox素材，同url
+
+然后自建一个iframe节点，将上述内容填充到iframe的contentbody中。这样，间接的通过iframe构造了一个与外部隔离的沙箱环境，保护了主页面的干净不受影响，同时每个iframe只负责渲染当前的广告，没有其他内容。将document.write的影响降到了自身广告的级别中。
+
+所以，sinaads创建的普通标准广告位都是存在于iframe中的，这个沙箱方法被提供在sinaadToolkit中（见sinaadToolkit.sandbox.create(....)）。
+
+## sinaads曝光的实现方案
+sinaads的曝光监测链接通过接口中content.pv传递给前端。
+上文中提到每个广告都是存在于自建的iframe中，因此，pv的实现方案如下：
+1. 遍历pv数组，将每个pv拼装成html片段'<iframe src="pv1"></iframe><iframe src="pv2"></iframe>....'
+2. 在创建沙箱的同时，将pv片段和广告内容一同放入iframe的contentbody中，实现pv曝光的发送
+
+## sinaads点击监测的实现方案
+sinaads的点击监测链接通过接口中的content.monitor传递给前端，并且，约定，只有提供了落地页content.link字段的广告才进行监测链接。
+在上文提到的几种类型广告中：
+
+* 图片类型广告拚装的时候在外部增加'<a href="content.link" target="_blank" onclick="try{monitorCode}catch(e){}">...</a>'
+* flash素材在上面覆盖一层'<a href="content.link" target="_blank" onclick="try{monitorCode}catch(e){}">...</a>'
+* 文字类型广告同图片类型处理
+
+其他类型素材暂不支持点击监测。
+
+> 注意：adbox虽然也属于url的一种，但由于adbox素材自身有对外接口实现点击监测，因此它的点击监测是可以实现的，具体见https://github.com/acelan86/pandora/wiki/%E6%B8%B2%E6%9F%93%E5%BC%95%E6%93%8E%E6%96%87%E6%A1%A3%E8%AF%B4%E6%98%8E#%E6%8A%95%E6%94%BE%E5%B9%BF%E5%91%8A%E8%AF%B4%E6%98%8E
+
 ## sinaads详细设计
 
 ### 投放方法
