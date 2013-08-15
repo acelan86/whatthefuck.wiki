@@ -25,12 +25,48 @@ sinaads是用来支持sina统一商业广告的展现的脚本，主要实现通
 ## sinaads详细设计
 
 ### 投放方法
+要投放一个广告，仅需在投放广告的位置填入下面的代码，其中data-ad-pdps=“xxxx”替换成该位置对应的统一资源码
+```html
+<script async charset="utf-8" src="http://d1.sina.com.cn/litong/zhitou/sianads/src/sinaads.js"></script>
+<ins class="sinaads" data-ad-pdps="PDPS000000037694"></ins>
+<script>
+    (sinaads = window.sinaads || []).push({});
+</script>
+```
 
+如果这个广告位有特殊的设置，你还可以对上文中的push的对象进行详细配置，如下：
+```javascript
+(sinaads = window.sinaads || []).push({
+    element : HTMLDOMElement, //广告填充的具体容器，如果没有指定，就是指它上面紧跟的那个ins容器
+    params : {
+        sinaads_ad_width : 100, //广告宽度
+        sinaads_ad_height : 100, //广告高度，
+        sinaads_ad_pdps : 'PDPS2222', //资源吗
+        sinaads_couplet_top : 10, //针对跨栏广告，距离顶部的高度
+        sinaads_ad_delay : 5, //广告展现延迟时间，只针对非嵌入式块状广告
+        ...   //其他扩展属性
+    }
+});
+````
+
+如果页面上有许多的广告位，那么你可能需要对广告位进行批量请求，那么，在`<head>`标签内增加下面这段代码：(素组内容为需要批量加载的广告资源码)
+```html
+<script>
+        var sinaadsPerloadData = [
+            'PDPS000000047211', 
+            'PDPS000000042135', 
+            'PDPS000000006450',
+            'PDPS000000042135'
+        ];
+</script>
+```
+如果你想了解当前广告执行的详细过程，或者看到抛出的异常，在广告页面的url后面添加__sinaadToolkitDebug__参数即可
+* ie7及以下，你可以看到下面的信息
+* 其他浏览器你可以在控制台中看到信息
 
 ### 主要流程
 
 
 ### 接口数据
-
 
 
