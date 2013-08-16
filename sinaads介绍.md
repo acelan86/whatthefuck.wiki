@@ -268,3 +268,85 @@ sinaads的点击监测链接通过接口中的content.monitor传递给前端，�
             }
         }
 ```
+具体代码见`sinaadToolkit.iframe.fill`
+
+### 对于非块状媒体类型广告的展现
+非块状媒体类型广告包括上面说到的视窗广告，流媒体广告（流媒体，疯狂流媒体），全屏广告，跨栏广告，背投广告。这些广告直接展现在主页面中，如果通过iframe投放，需要作为代码片段投放，且代码中引用的window需全部修改成`parent.window`或`top.window`。否则广告将被展现在frame区块中，与正常展现不符。
+
+而如果采用`parent.window`的修改方案，第三方富媒体公司输出的脚本都必须进行修改才能正常投放。而且会出现一些非预期的问题，增加麻烦
+另外，由于该媒体类型广告通常为可信任广告，因此针对这些类型的广告，最终采用了直接在页面上展现的方案。
+
+媒体类型通过数据接口中的ad.type字段给出，处理方式如下：
+#### 跨栏(couplet, kl)
+对于`ad.type === 'couplet'(kl)` 跨栏，我们约定当ad.content.src只有1个元素，且类型为js时，为富媒体供应商提供的跨栏脚本，因此通过下面的方法投放
+```javascript
+if (content.src.length === 1 && conent.type[0] === 'js') {
+    core.sio.loadScript(content.src[0]);
+}
+```
+当ad.content.src多于1个元素时，我们判断为直接投放素材，因此通过我们自己实现的CoupletMedia类来构建跨栏对象
+```javascript
+                    if (content.src.length > 1) {
+                        //注入跨栏数据
+                        var CoupletMediaData = {
+                            src         : content.src,
+                            type        : content.type,
+                            link        : content.link,
+                            top         : config.sinaads_couple_top || 0,
+                            // mainWidth   : width,
+                            // mainHeight  : height,
+                            // sideWidth   : 120,
+                            // sideHeight  : 270,
+                            monitor     : content.monitor || [],
+                            delay       : config.sinaads_ad_delay || 0
+                        };
+                        core.sio.loadScript('./src/plus/CoupletMedia.js', function () {
+                            new core.CoupletMedia(CoupletMediaData);
+                        });
+                        content.src = [];
+                    }
+```
+为防止非预期数据格式造成页面渲染问题，其他情况不做处理（注意，此时仍然会发曝光，这是个问题，没想好怎么改）
+
+
+#### 流媒体（stream, lmt）
+同跨栏，当data.content.src.length === 1且类型为js时，我们约定此流媒体为富媒体供应商提供的js脚本实现
+```javascript
+                   if(content.src.length === 1 && content.type[0] === 'js'){
+                        //富媒体供应商提供的js
+                        //生成一个用于渲染容器到页面中
+                        var streamContainer = document.createElement('div');
+                        streamContainer.id = 'SteamMediaWrap';
+                        document.body.insertBefore(streamContainer, document.body.firstChild);
+                            
+                        core.sio.loadScript(content.src[0]);
+                    }
+```
+当data.content.src.length >= 1时，我们认为此时的流媒体提供的是素材
+```javascript
+                    if (content.src.length > 1) {
+                        //注入流媒体数据
+                        var StreamMediaData = {
+                            main : {
+                                type    : 'flash',
+                                src     : 'http://rm.sina.com.cn/bj_chuanyang/yhd20130701/fc1715.swf',
+                                link    : 'http://sina.com.cn',
+                                width   : width,
+                                height  : height
+                            },
+                            mini : {
+                                src     : 'http://rm.sina.com.cn/bj_chuanyang/yhd20130701/fb1.swf',
+                                type    : 'flash',
+                                link    : 'http://sina.com.cn'
+                            },
+                            delay : config.sinaads_ad_delay || 0
+                        };
+                        core.sio.loadScript('./src/plus/StreamMedia.js', function () {
+                            new core.StreamMedia(StreamMediaData);
+                        });
+                    }
+```
+需要注意的问题同跨栏
+
+#### 视窗（videoWindow）
+
