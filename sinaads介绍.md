@@ -111,7 +111,7 @@ http://sax.sina.com.cn/impress?
     "id" : "pdps code",
     "size" : "width*height"
 }
-````
+```
 
 
 ### sinaads渲染广告内容的实现方案
@@ -181,6 +181,9 @@ sinaads的点击监测链接通过接口中的content.monitor传递给前端，�
 ### 关于广告用iframe填充的说明
 一般来说，对于标准浏览器，页面脚本创建的空iframe不会产生跨域，因此可以用以下方法进行内容填充:
 ```javascript
+              /**
+               * 代码段1， 处理标准浏览器的iframe填充
+               */
               try {
                     doc = iframe.contentWindow ?
                             iframe.contentWindow.document : 
@@ -194,7 +197,10 @@ sinaads的点击监测链接通过接口中的content.monitor传递给前端，�
 而对于ie浏览器，页面脚本创建的空iframe分为两种情况
 * 页面没有声明document.domain, 这时候不会产生跨域情况，因此可以使用下面的方法进行填充：
 ```javascript
-                   try {
+                       /**
+                        * 代码段2， 处理ie下主页面不设置document.domain情况的iframe填充
+                        */
+                       try {
                         //ie > 6
                         if (ie > 6) {
                             window.frames[iframe.name].contents = content;
@@ -210,6 +216,10 @@ sinaads的点击监测链接通过接口中的content.monitor传递给前端，�
 ```
 * 页面声明document.domain，这时候脚本创建的空iframe会产生跨域，无法填充内容，因此，可以通过给脚本生成的iframe也设置document.domain的方式尝试进行数据填充，如下：
 ```javascript
+
+                    /**
+                     * 代码段3， 处理ie下主页面设置document.domain情况的iframe填充
+                     */
                     try {
                         var key = "sinaads-ad-iframecontent-" + sinaadToolkit.rnd();
                         window[key] = content;
@@ -242,63 +252,19 @@ sinaads的点击监测链接通过接口中的content.monitor传递给前端，�
                 ie = sinaadToolkit.browser.ie;
             //ie
             if (ie) {
-                //是否可以获取到iframe的document
+                //是否可以获取到iframe的document, 即是否在ie浏览器中主页面设置了document.domain
                 try {
                     doc = !!iframe.contentWindow.document
                 } catch(e) {
                     doc = false;
                 }
                 if (doc) {
-                    try {
-                        //ie > 6
-                        if (ie > 6) {
-                            window.frames[iframe.name].contents = content;
-                            iframe.src = 'javascript:window["contents"]';
-                        // ie < 6
-                        } else {
-                            window.frames[iframe.name].contents = content;
-                            iframe.src = 'javascript:document.write(window["contents"]);/* document.close(); */';
-                        }
-                    } catch(e) {
-                        sinaadToolkitthrowError("sinaadToolkit.iframe.fill: 无法往ie的iframe中写入内容, ", e);
-                    }
+                    //这里为上面的代码段2
                 } else {
-                    /**
-                     * ie下，且iframe.contentWindow.document无法取到，跨域
-                     * 比如宿主页面设置了document.domain, 而iframe没有设置
-                     * 在iframe中设置document.domain  
-                     */
-                    try {
-                        var key = "sinaads-ad-iframecontent-" + sinaadToolkit.rnd();
-                        window[key] = content;
-                        content = 'var adContent = window.parent["' + key + '"];window.parent["' + key + '"] = null;document.write(adContent);';
-                        content = sinaadToolkit.browser.ie && sinaadToolkit.browser.ie <= 6 ? 
-                             "window.onload = function() {"
-                                + "document.write(\\'<sc\\' + \\'ript type=\"text/javascript\">document.domain = \"" + document.domain + '";' + content + "<\\/scr\\' + \\'ipt>\\');"
-                                + "document.close();"
-                            + "};" :
-                             'document.domain = "' + document.domain + '";'
-                            + content
-                            + "document.close();";
-
-                        iframe.src = 'javascript:\'<script type="text/javascript">' + content + "\x3c/script>'";
-                    } catch(e) {
-                        window[key] = null;
-                        sinaadToolkitthrowError("sinaadToolkit.iframe.fill: 无法通过修改document.domain的方式来填充IE下的iframe内容, ", e);
-                    }
+                    //这里为代码段3
                 }
-            //标准浏览器，标准方法
             } else {
-                try {
-                    doc = iframe.contentWindow ? iframe.contentWindow.document : iframe.contentDocument, 
-                    sinaadToolkit.browser.firefox 
-                    && doc.open("text/html", "replace");
-                       doc.write(content);
-                       doc.close();
-                } catch(e) {
-                    sinaadToolkitthrowError("sinaadToolkit.iframe.fill: 无法使用标准方法填充iframe的内容, ", e);
-                }
+               //这里为代码段1
             }
         }
 ```
-
