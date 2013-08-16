@@ -1,1 +1,1 @@
-Welcome to the sinaads wiki!
+ [介绍](https://github.com/acelan86/sinaads/wiki/sinaads%E4%BB%8B%E7%BB%8D)
