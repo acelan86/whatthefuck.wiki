@@ -352,6 +352,16 @@ if (content.src.length === 1 && conent.type[0] === 'js') {
 需要注意的问题同跨栏
 
 #### 视窗（videoWindow）
+同上
+
+#### 全屏（fullscreenMedia）
+同上
+
+#### 背投（bpMedia）
+背投采用widnow.open打开一个新的页面，注意浏览器会拦截此类广告，检查时请记得关闭弹窗拦截
+```javascript
+window.open('http://d1.sina.com.cn/d1images/pb/pbv4.html?' + content.link[0] + '${}' + content.type[0] + '${}' + content.src[0]);
+```
 
 
 ## 功能检查说明
@@ -466,3 +476,5 @@ mapurl : []
 
 
 > 以上检查逻辑建议在ie6，7，8，9，10，chrome，firefox下执行
+> 主页面添加document.domain重新测试一遍上面所有内容
+ 
