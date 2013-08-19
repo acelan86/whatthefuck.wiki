@@ -352,3 +352,52 @@ if (content.src.length === 1 && conent.type[0] === 'js') {
 需要注意的问题同跨栏
 
 #### 视窗（videoWindow）
+
+
+## 功能检查说明
+### 跨栏广告
+1. 构造引擎返回数据如下：
+```json
+//跨栏广告
+_sinaadsCacheData["PDPS000000006450"] = {
+    size : "1000*90",
+    type : 'couplet',
+    content : [
+        {
+            pv : ['http://123.126.53.109/click?type=3&t=MjAxMy0wOC0xOSAwO',  //曝光地址
+            type : ['image', 'image', 'image'],   //素材类型
+            src : [
+                'http://d1.sina.com.cn/201307/31/504121_100090news_tl04_0801.jpg', //中部大图
+                'http://d5.sina.com.cn/201307/31/504120_25300ls_kl_bt_0801.jpg',   //左边栏
+                'http://d5.sina.com.cn/201307/31/504120_25300ls_kl_bt_0801.jpg'    //右边栏
+            ],
+            monitor : ["http://stream.com"],  //点击监控地址
+            link : ['http://stream.com', 'http://stream.sina.com.cn']  //素材链接
+        }
+    ]
+};
+```
+
+2.构造测试页面，并在测试页面中要展现跨栏广告的位置插入如下代码：
+```html
+<script async charset="utf-8" src="http://d1.sina.com.cn/litong/zhitou/sinaads/src/sinaads.js"></script>
+<ins class="sinaads" data-ad-pdps="PDPS000000006450"></ins>
+<script>
+    (sinaads = window.sinaads || []).push({});
+</script>
+```
+
+3. 刷新测试页面，查看广告是否正常展现，需要检查
+
+* 跨栏正确展现，按照上面说明检查（交互，即缩放页面）
+* 曝光是否正常，是否发送的是构造数据中提供的曝光
+* 鼠标移上两边栏，是否正确展现中间主广告
+* 点击两侧或中间的素材，是否发送正确曝光
+
+4. 只提供两个素材（主，边素材），是否正确展现，此时，右侧素材应该同左侧边素材
+
+5. 将素材换成swf格式是否依然正确，检查3中所有点
+
+
+### 全屏广告
+
