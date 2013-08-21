@@ -508,3 +508,6 @@ mapurl : []
 > 以上检查逻辑建议在ie6，7，8，9，10，chrome，firefox下执行
 > 主页面添加document.domain重新测试一遍上面所有内容
  
+
+## 一些记录
+* 通过iframe.fill写入的文档片段`<script src="xxx"></script>`加载的顺序在ie6-8中为异步，因此它后面的'<script></script>'要引用到前面js的内容时，需要等待前面js加载完，最好使用window.onload进行处理。否则会出问题。
