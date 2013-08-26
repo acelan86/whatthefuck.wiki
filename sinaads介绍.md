@@ -130,20 +130,22 @@ http://sax.sina.com.cn/impress?
 响应接口
 ```json
 {
-    "type" : "kl", //kl-跨栏 lmt-流媒体 sc-视窗 hzh-画中画 tl-通栏 jx-矩形 dtl-短通栏 an-按钮 wzl-文字链
-    "content" : [
-      {
-        "src" : ["url1", "url2", "url3"],
-        "link" : ["link1", "link2", "link3"],
-        "type" : "url", //url, html, js, image, flash, text
-        "pv" : ["pv1", "pv2", "pv3"],
-        "monitor" : ["monitor1", "monitor2", "monitor3"]
-      },
-      ...
-    ],
-    "mapUrl" : ["mapping1", "mapping2", "mapping3"],
-    "id" : "pdps code",
-    "size" : "width*height"
+  "ad" : [{
+      "type" : "kl", //kl-跨栏 lmt-流媒体 sc-视窗 hzh-画中画 tl-通栏 jx-矩形 dtl-短通栏 an-按钮 wzl-文字链
+      "content" : [
+          {
+              "src" : ["url1", "url2", "url3"],
+              "link" : ["link1", "link2", "link3"],
+              "type" : "url", //url, html, js, image, flash, text
+              "pv" : ["pv1", "pv2", "pv3"],
+              "monitor" : ["monitor1", "monitor2", "monitor3"]
+           },
+          ...
+      ],
+      "id" : "pdps code",
+      "size" : "width*height"
+  }],
+  "mapUrl" : ["mapping1", "mapping2", "mapping3"]
 }
 ```
 
