@@ -106,6 +106,7 @@ sinaads是用来支持sina统一商业广告的展现的脚本，主要实现通
 </script>
 ```
 
+### 进入预览模式
 如果你想预览下某个广告创意再某个页面的展现，你可以这么在url上输入
 ```html
 http://{pageurl}?sinaads_preview_pdps={pdps}&sinaads_preview_size={size}&sinaads_preview_src={src}&sinaads_preview_type={type}
@@ -119,11 +120,12 @@ http://{pageurl}?sinaads_preview_pdps={pdps}&sinaads_preview_size={size}&sinaads
     <tr><td>{src}</td><td>预览广告的src，多个src用‘|’分割</td></tr>
     <tr><td>{type}</td><td>预览广告src的类型，多个src对应的多个类型使用‘|’分割</td></tr>
 </table>
-例如下面这个例子，预览的是http://d3.sina.com.cn/rwei/news2013/news_100090_dt.html这个资源地址的素材
-```html
-http://d1.sina.com.cn/litong/zhitou/sinaads/preview.html?sinaads_preview_pdps=PDPS000000047211&sinaads_preview_size=1000*90&sinaads_preview_src=http://d3.sina.com.cn/rwei/news2013/news_100090_dt.html&sinaads_preview_type=url
-```
 
+例如下面这个例子，预览的是http://d3.sina.com.cn/rwei/news2013/news_100090_dt.html 这个资源地址的素材
+
+http://d1.sina.com.cn/litong/zhitou/sinaads/preview.html?sinaads_preview_pdps=PDPS000000047211&sinaads_preview_size=1000*90&sinaads_preview_src=http://d3.sina.com.cn/rwei/news2013/news_100090_dt.html&sinaads_preview_type=url
+
+### 进入调试模式
 如果你想了解当前广告执行的详细过程，或者看到抛出的异常，在广告页面的url后面添加__sinaadToolkitDebug__参数即可
 * ie7及以下，你可以看到下面的信息
 
