@@ -15,6 +15,14 @@ sinaads是用来支持sina统一商业广告的展现的脚本，主要实现通
 >5. 主素材关闭按钮触发后, 页面刷新之前, 鼠标划过左右素材, 不再展现主素材
 >6. 左右任意素材关闭按钮触发后, 页面刷新前, 不再展现跨栏广告;
 
+```javascript
+xxx.push({
+    params : {
+        sinaads_couple_top : 10, //距离顶部高度
+    }
+});
+```
+
 
 ### 视窗广告VideoWindowMedia
 ![视窗广告](http://d9.sina.com.cn/litong/zhitou/img/VideoWindowMedia.jpg)
@@ -27,7 +35,11 @@ sinaads是用来支持sina统一商业广告的展现的脚本，主要实现通
 >2. 默认左右素材紧贴浏览器边缘展现, 当(屏幕宽度 < 内容页宽度+左右素材宽度*2), 部分隐藏左右素材, 当(屏幕宽度 < 内容页宽度), 完全隐藏对联广告;
 >3. 整体素材距离浏览器顶部高度可由默认配置项传值;
 >4. 左右任意素材关闭按钮触发后, 24小时内同频道不再展现对联广告;
-
+xxx.push({
+    params : {
+        sinaads_float_top : 10, //距离顶部高度
+    }
+});
 ### 流媒体广告StreamMedia
 ![流媒体广告](http://d9.sina.com.cn/litong/zhitou/img/StreamMedia.jpg)
 >1. 默认展示流媒体主素材, 素材默认透明度60%;
@@ -35,6 +47,7 @@ sinaads是用来支持sina统一商业广告的展现的脚本，主要实现通
 >3. 8秒展现时间耗尽 或 关闭按钮触发, 主素材隐藏, 显示回收位素材, 并带有重播和关闭按钮;
 >4. 重播按钮触发后, 主素材再次显示, 重复 2 行为;
 >5. 回收位的关闭按钮触发后, 页面刷新之前, 流媒体广告不再出现;
+
 
 ### 全屏广告FullscreenMedia
 ![全屏广告](http://d9.sina.com.cn/litong/zhitou/img/FullscreenMedia.jpg)
@@ -45,6 +58,9 @@ sinaads是用来支持sina统一商业广告的展现的脚本，主要实现通
 >5. 如3中, 配置了回收位,点击回收位再次重复播放广告;
 >6. 回收位的关闭按钮触发后, 页面刷新之前, 全屏广告不再出现;
 >7. 如3中没有配置回收位, 广告播放一次以后不再出现;
+```javascript
+sinaads_fullscreen_close : 1 //是否带展开关闭按钮
+```
 
 ### 背投广告BpMedia
 ![背投广告](http://d9.sina.com.cn/litong/zhitou/img/BpMedia.jpg)
@@ -56,8 +72,11 @@ sinaads是用来支持sina统一商业广告的展现的脚本，主要实现通
 ![翻牌广告](http://d9.sina.com.cn/litong/zhitou/img/turning.jpg)
 >1. 翻牌广告默认只存在某些短顶通广告两侧
 >2. 单个翻牌广告由多个素材轮播展现, 轮播间隔由配置文件设定
-
-
+```javascript
+sinaads_turning_flip_duration : 10, //翻页动画时间
+sinaads_turning_flip_delay : 10, //翻页间隔秒数
+sinaads_turning_wait : 10 //等待时间
+```
 ### 普通块状广告EmbedMedia
 ![普通块状广告](http://d9.sina.com.cn/litong/zhitou/img/EmbedMedia.jpg)
 >1. 块状广告按照页面预设位置,和引擎返回尺寸渲染广告;
