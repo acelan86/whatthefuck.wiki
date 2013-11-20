@@ -565,3 +565,14 @@ mapurl : []
 
 ## 一些记录
 * 通过iframe.fill写入的文档片段`<script src="xxx"></script>`加载的顺序在ie6-8中为异步，因此它后面的'<script></script>'要引用到前面js的内容时，需要等待前面js加载完，最好使用window.onload进行处理。否则会出问题。
+
+
+## LEJU嵌入广告位的接管方法
+1. 同普通嵌入广告为在页面埋点
+2. 投放一轮代码如下：
+
+```html
+<div id="Container"></div><script charset="utf-8" src="http://d1.sina.com.cn/litong/zhitou/sinaads/release/sinaadToolkit.js"></script><script>var pos = "14448";var timer = setInterval(function () {if (sinaadToolkit) {clearInterval(timer);parent.lejuMedia.then(function (data) {var data = data[pos];if (data && data[0] && (data = data[0].params)) {document.getElementById("Container").innerHTML = sinaadToolkit.ad.createHTML(sinaadToolkit.ad.getTypeBySrc(data.src), data.src, sinaads_ad_width, sinaads_ad_height, data.link);}});}}, 100);</script>
+```
+其中pos根据乐居页面不同修改成对应的id即可
+
