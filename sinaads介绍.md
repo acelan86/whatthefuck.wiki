@@ -576,17 +576,24 @@ mapurl : []
 <script charset="utf-8" src="http://d1.sina.com.cn/litong/zhitou/sinaads/release/sinaadToolkit.js"></script>
 <script>
     var pos = "14448";
+    function fold() {
+        parent.document.getElementById(sinaadToolkitSandboxId).parentNode.parentNode.display = "none";
+    }
     var timer = setInterval(function () {
         if (sinaadToolkit) {
-            clearInterval(timer);
-            parent.lejuMedia.then(function (data) {
-                var data = data[pos];
-                if (data && data[0] && (data = data[0].params)) {
+             clearInterval(timer);
+             parent.lejuMedia.then(function (data) {
+                 var data = data[pos];
+                 if (data && data[0] && (data = data[0].params)) {
                      document.getElementById("Container").innerHTML = sinaadToolkit.ad.createHTML(sinaadToolkit.ad.getTypeBySrc(data.src), data.src, sinaads_ad_width, sinaads_ad_height, data.link);
-                }
-            });
-        }
-    }, 100);
+                 } else {
+                     fold();
+                 }
+             }, function () {
+                 fold();
+             });
+       }
+   }, 100);
 </script>
 ```
 其中pos根据乐居页面不同修改成对应的id即可
