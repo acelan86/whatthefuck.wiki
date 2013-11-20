@@ -577,7 +577,7 @@ mapurl : []
 <script>
     var pos = "14448";
     function fold() {
-        parent.document.getElementById(sinaadToolkitSandboxId).parentNode.parentNode.display = "none";
+        parent.document.getElementById(sinaadToolkitSandboxId).parentNode.parentNode.style.display = "none";
     }
     var timer = setInterval(function () {
         if (sinaadToolkit) {
