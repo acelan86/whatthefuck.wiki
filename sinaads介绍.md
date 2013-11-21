@@ -599,3 +599,25 @@ mapurl : []
 其中pos根据乐居页面不同修改成对应的id即可
 
 * PDPS000000049428 ad_5679 邮箱首页
+
+
+## LEJU跨栏广告位接管方法
+1、同嵌入页面方式埋点
+2、投放一轮cpd投放如下：
+
+```html
+<script>
+    var sinaadsLejuCoupletID = "couplet";
+    function fold() {
+        parent.document.getElementById(sinaadToolkitSandboxId).parentNode.parentNode.style.display = "none";
+    }
+    lejuMedia.then(function (data) {
+                 var data = data[sinaadsLejuCoupletID];
+                 if (data && data[0] && (data = data[0].params)) {
+                     (sinaadToolkit.ad.getTypeBySrc(data.src), data.src, sinaads_ad_width, sinaads_ad_height, data.link);
+                 }
+             });
+       }
+   }, 100);
+</script>
+```
