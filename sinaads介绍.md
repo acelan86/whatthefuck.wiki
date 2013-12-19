@@ -606,18 +606,35 @@ mapurl : []
 2、投放一轮cpd投放如下：
 
 ```html
-<script>
-    var sinaadsLejuCoupletID = "couplet";
-    function fold() {
-        parent.document.getElementById(sinaadToolkitSandboxId).parentNode.parentNode.style.display = "none";
-    }
-    lejuMedia.then(function (data) {
-                 var data = data[sinaadsLejuCoupletID];
-                 if (data && data[0] && (data = data[0].params)) {
-                     (sinaadToolkit.ad.getTypeBySrc(data.src), data.src, sinaads_ad_width, sinaads_ad_height, data.link);
-                 }
-             });
-       }
-   }, 100);
+<script> 
+    var sinaadsLejuCoupletID = "couplet"
+    lejuMedia.then(function (data) { 
+        var data = data[sinaadsLejuCoupletID]; 
+        if (data && data[0] && (data = data[0].params)) {
+            //注入跨栏数据
+            var CoupletMediaData = {
+                src: [data.bar, data.left, data.right],
+                type: [
+                    sinaadToolkit.ad.getTypeBySrc(data.bar), 
+                    sinaadToolkit.ad.getTypeBySrc(data.left),
+                    sinaadToolkit.ad.getTypeBySrc(data.right)
+                ],
+                link: [data.link],
+                mainWidth: 1000,
+                mainHeight: 90, 
+                top: 43 || 0, 
+                monitor: [], 
+            }; 
+            if (sinaadToolkit.CoupletMediaData) { 
+                 new sinaadToolkit.CoupletMedia(CoupletMediaData);
+            } else { 
+                 sinaadToolkit.sio.loadScript(
+                     sinaadToolkit.RESOURCE_URL + "/release/plus/Media.js", 
+                     function () {
+                         new sinaadToolkit.CoupletMedia(CoupletMediaData); 
+                     }); 
+                 } 
+             }
+        });
 </script>
 ```
