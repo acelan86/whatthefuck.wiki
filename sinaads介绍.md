@@ -623,7 +623,7 @@ lejuMedia.then(function (data) {
             mainWidth: 1000,
             mainHeight: 90, 
             top: 43 || 0, 
-            monitor: [], 
+            monitor: []
         }; 
         if (sinaadToolkit.CoupletMediaData) { 
             new sinaadToolkit.CoupletMedia(CoupletMediaData);
