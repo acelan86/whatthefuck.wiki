@@ -9,6 +9,21 @@
         <td>Mac firefox</td><td>y</td><td>n</td><td>n</td><td>n</td><td>n</td>
     </tr>
     <tr>
-        <td>IE6</td><td>y</td><td>y</td><td>y</td><td>y</td><td>y</td>
+        <td>IE6</td><td>y</td><td>n</td><td>n</td><td>n</td><td>n</td>
+    </tr>
+    <tr>
+        <td>IE7</td><td>y</td><td>n</td><td>n</td><td>n</td><td>n</td>
+    </tr>
+    <tr>
+        <td>IE8</td><td>y</td><td>n</td><td>n</td><td>n</td><td>n</td>
+    </tr>
+    <tr>
+        <td>IE9</td><td>y</td><td>n</td><td>n</td><td>n</td><td>n</td>
+    </tr>
+    <tr>
+        <td>IE10</td><td>y</td><td>n</td><td>n</td><td>n</td><td>n</td>
+    </tr>
+    <tr>
+        <td>IE11</td><td>y</td><td>n</td><td>n</td><td>n</td><td>n</td>
     </tr>
 </table>
