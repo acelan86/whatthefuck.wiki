@@ -89,7 +89,7 @@ sinaads_turning_wait : 10 //等待时间
 ### 投放方法
 要投放一个广告，仅需要以下步骤：
 1. 再sax系统中导入广告位信息，广告大小，类型都由PDPS映射，保存再sax管理系统中，广告埋点只关心PDPS代码。
-> 注：广告位类型对应的值见后面表格 ![sinaads对应类型和值映射表](#)
+> 注：广告位类型对应的值见后面表格 ![sinaads对应类型和值映射表](#sinaads%E5%AF%B9%E5%BA%94%E7%B1%BB%E5%9E%8B%E5%92%8C%E5%80%BC%E6%98%A0%E5%B0%84%E8%A1%A8)
 
 2. 在投放广告的位置填入下面的代码，其中data-ad-pdps=“xxxx”替换成该位置对应的统一资源码
 ```html
@@ -140,6 +140,7 @@ sinaads_turning_wait : 10 //等待时间
 ```
 ### sinaads对应类型和值映射表
 <table>
+<tr><th>sax注册值</td><td>sinaads使用值</td><td>媒体类型</td></tr>
 <tr><td>lmt</td><td>stream</td><td>流媒体</td></tr>
 <tr><td>kl</td><td>couplet</td><td>跨栏</td></tr>
 <tr><td>sc</td><td>videoWindow</td><td>视窗</td></tr>
