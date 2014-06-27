@@ -144,85 +144,24 @@ sinaads_turning_wait : 10 //等待时间
 <tr><td>kl</td><td>couplet</td><td>跨栏</td></tr>
 <tr><td>sc</td><td>videoWindow</td><td>视窗</td></tr>
 <tr><td>hzh</td><td>embed</td><td>画中画</td></tr>
-<tr><td>hzh</td><td>embed</td><td>画中画</td></tr>
-<tr><td>hzh</td><td>embed</td><td>画中画</td></tr>
-                'hzh'   : 'embed', 
+<tr><td>tl</td><td>embed</td><td>画中画</td></tr>
+<tr><td>jx</td><td>embed</td><td>画中画</td></tr>
+<tr><td>dtl</td><td>embed</td><td>画中画</td></tr>
+<tr><td>an</td><td>embed</td><td>画中画</td></tr>
+ <tr><td>dan</td><td>embed</td><td>画中画</td></tr>
+ <tr><td>xan</td><td>embed</td><td>画中画</td></tr> 
+<tr><td>wzl</td><td>textlink</td><td>画中画</td></tr>
+ <tr><td>ztwzl</td><td>textlink</td><td>画中画</td></tr>
+ <tr><td>qp</td><td>fullscreen</td><td>画中画</td></tr>
+ <tr><td>fp</td><td>turnig</td><td>画中画</td></tr>
+ <tr><td>dl</td><td>float</td><td>画中画</td></tr>
+ <tr><td>tip</td><td>tip</td><td>画中画</td></tr>
+ <tr><td>bt</td><td>bp</td><td>画中画</td></tr>
+ <tr><td>bt</td><td>bp</td><td>画中画</td></tr>
+ <tr><td>bt</td><td>bp</td><td>画中画</td></tr>
+ <tr><td>bt</td><td>bp</td><td>画中画</td></tr>
+ <tr><td>bt</td><td>bp</td><td>画中画</td></tr>
 
-
-
-画中画
-
-                'tl'    : 'embed', 
-
-
-
-通栏
-
-                'jx'    : 'embed', 
-
-
-
-矩形
-
-                'dtl'   : 'embed',  
-
-
-
-短通栏
-
-                'an'    : 'embed', 
-
-
-
- 按钮
-
-                'dan'   : 'embed',  
-
-
-
-大按钮
-
-                'xan'   : 'embed',  
-
-
-
-小按钮
-
-                'wzl'   : 'textlink', 
-
-
-
-文字链
-
-                'ztwzl' : 'zhitoutextlink', 
-
-
-
-智投文字链
-
-                'qp'    : 'fullscreen', 
-
-
-
-全屏
-
-                'fp'    : 'turning', 
-
-
-
-翻排
-
-                'dl'    : 'float',   
-
-
-
-对联
-
-                'tip'   : 'tip',  
-
-
-
-tip广告
 
                 'bt'    : 'bp',   
 
