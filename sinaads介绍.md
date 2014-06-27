@@ -89,7 +89,7 @@ sinaads_turning_wait : 10 //等待时间
 ### 投放方法
 要投放一个广告，仅需要以下步骤：
 1. 再sax系统中导入广告位信息，广告大小，类型都由PDPS映射，保存再sax管理系统中，广告埋点只关心PDPS代码。
-> 注：广告位类型对应的值见后面表格
+> 注：广告位类型对应的值见后面表格 ![sinaads对应类型和值映射表](#)
 
 2. 在投放广告的位置填入下面的代码，其中data-ad-pdps=“xxxx”替换成该位置对应的统一资源码
 ```html
@@ -144,42 +144,22 @@ sinaads_turning_wait : 10 //等待时间
 <tr><td>kl</td><td>couplet</td><td>跨栏</td></tr>
 <tr><td>sc</td><td>videoWindow</td><td>视窗</td></tr>
 <tr><td>hzh</td><td>embed</td><td>画中画</td></tr>
-<tr><td>tl</td><td>embed</td><td>画中画</td></tr>
-<tr><td>jx</td><td>embed</td><td>画中画</td></tr>
-<tr><td>dtl</td><td>embed</td><td>画中画</td></tr>
-<tr><td>an</td><td>embed</td><td>画中画</td></tr>
- <tr><td>dan</td><td>embed</td><td>画中画</td></tr>
- <tr><td>xan</td><td>embed</td><td>画中画</td></tr> 
-<tr><td>wzl</td><td>textlink</td><td>画中画</td></tr>
- <tr><td>ztwzl</td><td>textlink</td><td>画中画</td></tr>
- <tr><td>qp</td><td>fullscreen</td><td>画中画</td></tr>
- <tr><td>fp</td><td>turnig</td><td>画中画</td></tr>
- <tr><td>dl</td><td>float</td><td>画中画</td></tr>
- <tr><td>tip</td><td>tip</td><td>画中画</td></tr>
- <tr><td>bt</td><td>bp</td><td>画中画</td></tr>
- <tr><td>bt</td><td>bp</td><td>画中画</td></tr>
- <tr><td>bt</td><td>bp</td><td>画中画</td></tr>
- <tr><td>bt</td><td>bp</td><td>画中画</td></tr>
- <tr><td>bt</td><td>bp</td><td>画中画</td></tr>
-
-
-                'bt'    : 'bp',   
-
-
-
-背投
-
-                'sx'    : 'follow',  
-
-
-
-随行
-
-                'kzdl'  : 'coupletExt'  
-
-
-
-扩展对联
+<tr><td>tl</td><td>embed</td><td>通栏</td></tr>
+<tr><td>jx</td><td>embed</td><td>矩形</td></tr>
+<tr><td>dtl</td><td>embed</td><td>短通栏</td></tr>
+<tr><td>an</td><td>embed</td><td>按钮</td></tr>
+ <tr><td>dan</td><td>embed</td><td>大按钮</td></tr>
+ <tr><td>xan</td><td>embed</td><td>小按钮</td></tr> 
+<tr><td>wzl</td><td>textlink</td><td>文字链</td></tr>
+ <tr><td>ztwzl</td><td>textlink</td><td>智投文字链</td></tr>
+ <tr><td>qp</td><td>fullscreen</td><td>全屏</td></tr>
+ <tr><td>fp</td><td>turnig</td><td>翻牌</td></tr>
+ <tr><td>dl</td><td>float</td><td>对联</td></tr>
+ <tr><td>tip</td><td>tip</td><td>tip</td></tr>
+ <tr><td>bt</td><td>bp</td><td>背投</td></tr>
+ <tr><td>sx</td><td>follow</td><td>随行</td></tr>
+ <tr><td>kzdl</td><td>coupletExt</td><td>扩展对联</td></tr>
+</table>
 
 ### 控制广告播放顺序
 sinaads支持按照广告位pdps来控制广告播放顺序，只需要在sinaads引入前声明下面的顺序配置即可
