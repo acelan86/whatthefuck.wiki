@@ -89,11 +89,22 @@ sinaads_turning_wait : 10 //等待时间
 ### 投放方法
 要投放一个广告，仅需在投放广告的位置填入下面的代码，其中data-ad-pdps=“xxxx”替换成该位置对应的统一资源码
 ```html
-<script async charset="utf-8" src="http://d1.sina.com.cn/litong/zhitou/sianads/src/sinaads.js"></script>
-<ins class="sinaads" data-ad-pdps="PDPS000000037694"></ins>
+<!-- 可以只在头部引入该段代码一次， 如果不知道某个页面是否引入sinaads，可以整段引入，不会重复执行影响效率 -->
 <script>
-    (sinaads = window.sinaads || []).push({});
+    (function (d, s, id) {
+        var s, n = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) return;
+        s = d.createElement(s);
+        s.id = id;
+        s.setAttribute('charset', 'utf-8');
+        s.src = '//d' + Math.floor(0 + Math.random() * (9 - 0 + 1)) + '.sina.com.cn/litong/zhitou/sinaads/release/sinaads.js';
+        n.parentNode.insertBefore(s, n);
+    })(document, 'script', 'sinaads-script');
 </script>
+<!-- 埋点代码， 头部如果引入后每次只需要这两行 -->
+<ins class="sinaads" data-ad-pdps="PDPS888888888888"></ins>
+<script>(sinaads = window.sinaads || []).push({});</script>
+
 ```
 > 注意：sinaads.js可以在head或者body最后统一一次引入（当然，类似上面，你可以在每个区块都引入），甚至在文档中间任意地方引入，不会造成广告无法加载异常，但是需要注意的是，广告真正开始渲染的时间取决于此js在什么时候加载完成（确切的说，是初始化完成）
 
