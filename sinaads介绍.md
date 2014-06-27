@@ -129,6 +129,7 @@ sinaads_turning_wait : 10 //等待时间
 ```
 
 如果页面上有许多的广告位，那么你可能需要对广告位进行批量请求，那么，在`<head>`标签内增加下面这段代码：(素组内容为需要批量加载的广告资源码)
+
 ```html
 <script>
         var sinaadsPerloadData = [
@@ -174,6 +175,7 @@ sinaads支持按照广告位pdps来控制广告播放顺序，只需要在sinaad
 ```
 
 ### 页面静态数据模拟/不使用sax作为后端进行广告投放
+
 ```html
 <!-- 在广告埋点代码前插入下面的模拟数据即可不通过sax投放静态广告数据 -->
 <script>
@@ -197,6 +199,8 @@ _sinaadsCacheData['PDPS000000049826'] = {   //pdps
 </script>
 ```
 另外，如果需要轮播数据，可以直接再sinaads.push代码的参数中传递广告数组，以数组长度作为轮播数
+
+```html
 <script>
 (sinaads = window.sinaads || []).push{   
      params : {
