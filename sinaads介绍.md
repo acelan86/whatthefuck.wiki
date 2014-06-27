@@ -196,13 +196,13 @@ http://d1.sina.com.cn/litong/zhitou/sinaads/preview.html?sinaads_preview_pdps=PD
 如果你想了解当前广告执行的详细过程，或者看到抛出的异常，在广告页面的url后面添加__sinaadToolkitDebug__参数即可
 * ie7及以下，你可以看到下面的信息
 
-![](https://raw.github.com/acelan86/sinaads/master/doc/images/KS{X8{1CII3022E~7{YJ4T6.jpg)
+![](https://raw.github.com/acelan86/whatthefuck/master/doc/images/KS{X8{1CII3022E~7{YJ4T6.jpg)
 * 其他浏览器你可以在控制台中看到信息
 
-![](https://raw.github.com/acelan86/sinaads/master/doc/images/CB311CD4-9097-4BA5-BC74-FEA68E0299CF.png)
+![](https://raw.github.com/acelan86/whatthefuck/master/doc/images/CB311CD4-9097-4BA5-BC74-FEA68E0299CF.png)
 
 ### 主要流程
-![](https://raw.github.com/acelan86/sinaads/master/doc/images/BF4D2768-DCA3-4CD7-AF97-31DA543B8AF9.png)
+![](https://raw.github.com/acelan86/whatthefuck/master/doc/images/BF4D2768-DCA3-4CD7-AF97-31DA543B8AF9.png)
 
 * 进入广告页面，如果js在head中声明，此时开始载入js
 * 如果有需要预先批量加载的数据，此时声明sinaadPerloadData（这时候js可能还在载入中）
