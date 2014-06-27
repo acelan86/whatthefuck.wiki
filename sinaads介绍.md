@@ -87,7 +87,11 @@ sinaads_turning_wait : 10 //等待时间
 ## sinaads详细设计
 
 ### 投放方法
-要投放一个广告，仅需在投放广告的位置填入下面的代码，其中data-ad-pdps=“xxxx”替换成该位置对应的统一资源码
+要投放一个广告，仅需要以下步骤：
+1. 再sax系统中导入广告位信息，广告大小，类型都由PDPS映射，保存再sax管理系统中，广告埋点只关心PDPS代码。
+> 注：广告位类型对应的值见后面表格
+
+2. 在投放广告的位置填入下面的代码，其中data-ad-pdps=“xxxx”替换成该位置对应的统一资源码
 ```html
 <!-- 可以只在头部引入该段代码一次， 如果不知道某个页面是否引入sinaads，可以整段引入，不会重复执行影响效率 -->
 <script>
@@ -104,7 +108,6 @@ sinaads_turning_wait : 10 //等待时间
 <!-- 埋点代码， 头部如果引入后每次只需要这两行 -->
 <ins class="sinaads" data-ad-pdps="PDPS888888888888"></ins>
 <script>(sinaads = window.sinaads || []).push({});</script>
-
 ```
 > 注意：sinaads.js可以在head或者body最后统一一次引入（当然，类似上面，你可以在每个区块都引入），甚至在文档中间任意地方引入，不会造成广告无法加载异常，但是需要注意的是，广告真正开始渲染的时间取决于此js在什么时候加载完成（确切的说，是初始化完成）
 
@@ -133,6 +136,119 @@ sinaads_turning_wait : 10 //等待时间
             'PDPS000000006450',
             'PDPS000000042135'
         ];
+</script>
+```
+### sinaads对应类型和值映射表
+<table>
+<tr><td>lmt</td><td>stream</td><td>流媒体</td></tr>
+<tr><td>kl</td><td>couplet</td><td>跨栏</td></tr>
+<tr><td>sc</td><td>videoWindow</td><td>视窗</td></tr>
+<tr><td>hzh</td><td>embed</td><td>画中画</td></tr>
+<tr><td>hzh</td><td>embed</td><td>画中画</td></tr>
+<tr><td>hzh</td><td>embed</td><td>画中画</td></tr>
+                'hzh'   : 'embed', 
+
+
+
+画中画
+
+                'tl'    : 'embed', 
+
+
+
+通栏
+
+                'jx'    : 'embed', 
+
+
+
+矩形
+
+                'dtl'   : 'embed',  
+
+
+
+短通栏
+
+                'an'    : 'embed', 
+
+
+
+ 按钮
+
+                'dan'   : 'embed',  
+
+
+
+大按钮
+
+                'xan'   : 'embed',  
+
+
+
+小按钮
+
+                'wzl'   : 'textlink', 
+
+
+
+文字链
+
+                'ztwzl' : 'zhitoutextlink', 
+
+
+
+智投文字链
+
+                'qp'    : 'fullscreen', 
+
+
+
+全屏
+
+                'fp'    : 'turning', 
+
+
+
+翻排
+
+                'dl'    : 'float',   
+
+
+
+对联
+
+                'tip'   : 'tip',  
+
+
+
+tip广告
+
+                'bt'    : 'bp',   
+
+
+
+背投
+
+                'sx'    : 'follow',  
+
+
+
+随行
+
+                'kzdl'  : 'coupletExt'  
+
+
+
+扩展对联
+
+### 控制广告播放顺序
+sinaads支持按照广告位pdps来控制广告播放顺序，只需要在sinaads引入前声明下面的顺序配置即可
+```html
+<script>
+    //设置本页面的富媒体类型的顺序, 默认配置顺序为全屏，流媒体，跨栏，背投，视窗
+    var _SINAADS_CONF_PAGE_MEDIA_ORDER = ["PDPS000000000001", "PDPS000000002520", "PDPS000000006450", "PDPS000000051826", "PDPS000000052408"];
+    //var sinaadsPageMediaOrder = ['fullscreen', 'stream', 'couplet', 'bp', 'videoWindow'];
 </script>
 ```
 
