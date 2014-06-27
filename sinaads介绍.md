@@ -173,6 +173,72 @@ sinaads支持按照广告位pdps来控制广告播放顺序，只需要在sinaad
 </script>
 ```
 
+### 页面静态数据模拟/不使用sax作为后端进行广告投放
+```html
+<!-- 在广告埋点代码前插入下面的模拟数据即可不通过sax投放静态广告数据 -->
+<script>
+_sinaadsCacheData = window._sinaadsCacheData || {};
+_sinaadsCacheData['PDPS000000049826'] = {   //pdps
+    "type" : "bp",   //sax使用类型，见相关映射表格
+    "content" : [
+        {
+            "monitor":[""],  //点击监测
+            "link":[""],   //落地页
+            "type":["flash"],  //广告类型
+            "pv":[],   //曝光监测
+            "src":[
+                "http://d1.sina.com.cn/201401/03/532368_BT-950-450-0103-LYYM.swf"  //素材，多个素材依次排列
+            ]
+        }
+    ],
+    "size":"950*450",  //广告尺寸
+    "id":"PDPS000000049826"   //pdps
+};
+</script>
+```
+另外，如果需要轮播数据，可以直接再sinaads.push代码的参数中传递广告数组，以数组长度作为轮播数
+<script>
+(sinaads = window.sinaads || []).push{   
+     params : {
+       sinaads_local_data : [
+          { "type" : "bp",   //sax使用类型，见相关映射表格
+            "content" : [
+              {
+                 "monitor":[""],  //点击监测
+                 "link":[""],   //落地页
+                 "type":["flash"],  //广告类型
+                 "pv":[],   //曝光监测
+                 "src":[
+                    "http://d1.sina.com.cn/201401/03/532368_BT-950-450-0103-LYYM.swf"  //素材，多个素材依次排列
+                 ]
+              }
+           ],
+           "size":"950*450",  //广告尺寸
+           "id":"PDPS000000049826"   //pdps
+         },
+         //第二个轮播
+         { "type" : "bp",   //sax使用类型，见相关映射表格
+            "content" : [
+              {
+                 "monitor":[""],  //点击监测
+                 "link":[""],   //落地页
+                 "type":["flash"],  //广告类型
+                 "pv":[],   //曝光监测
+                 "src":[
+                    "http://d1.sina.com.cn/201401/03/532368_BT-950-450-0103-LYYM.swf"  //素材，多个素材依次排列
+                 ]
+              }
+           ],
+           "size":"950*450",  //广告尺寸
+           "id":"PDPS000000049826"   //pdps
+         }
+       ]
+    }
+});
+
+</script>
+```
+
 ### 进入预览模式
 如果你想预览下某个广告创意再某个页面的展现，你可以这么在url上输入
 ```html
@@ -683,6 +749,12 @@ lejuMedia.then(function (data) {
                 }
             ); 
         } 
+    } else {
+       try {
+           sinaadsROC.done('pdps');
+       } catch(e) {
+            //hack sax bug, it will change {} 2 []
+       }
     }
 });
 </script>
