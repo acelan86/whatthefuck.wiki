@@ -204,7 +204,7 @@ _sinaadsCacheData['PDPS000000049826'] = {   //pdps
 <script>
 (sinaads = window.sinaads || []).push{   
      params : {
-       sinaads_local_data : [
+       sinaads_ad_data : [
           { "type" : "bp",   //sax使用类型，见相关映射表格
             "content" : [
               {
