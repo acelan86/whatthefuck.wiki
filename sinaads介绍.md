@@ -291,7 +291,7 @@ http://sax.sina.com.cn/impress?
     adunitid=PDPS000000005564,PDPS000000001111& //pdps，一个或多个
     TIMESTAMP=1373868393016&   //时间戳
     referral=http%3A%2F%2Fsports.sina.com.cn%2F&  //广告所在页面
-    tgkw=%2F%2F&     //关键词定向，用逗号分割
+    tgkeywords=%2F%2F&     //关键词定向，用逗号分割
     tgentry=%2F%2F&  //入口定向
     tgtpl=%2F%2F&     //模板定向
     callback=_sinaads_cbs_4co73  //回调方法
