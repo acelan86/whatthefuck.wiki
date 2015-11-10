@@ -2,7 +2,7 @@
 
 1. chrome 45以上(包含45)版本默认不自动播放"非必要"flash，对于非自动播放的广告，chrome会在flash上悬浮一个播放按钮，点击后可播放
 2. 对于国内情况来说，flash目前还是很多中小客户的主力素材，展现效果好，且技术成熟。
-3.目前flash广告大多数使用覆盖a链接来进行落地页和tracker的承载，无法点中chrome贴心提供的播放按钮，结构大概如下：
+3. 目前flash广告大多数使用覆盖a链接来进行落地页和tracker的承载，无法点中chrome贴心提供的播放按钮，结构大概如下：
 
 ```html
 <div style="width:1000px;height:90px;position:relative;overflow:hidden;">
