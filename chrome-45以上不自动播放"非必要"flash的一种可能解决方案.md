@@ -125,11 +125,12 @@
 解析并将生成的flashhtml填充进节点，根据条件决定是否恢复尺寸
 ```javascript
         sinaadToolkit.swf.fill(element, html) {
-             var fake;
-             var flash;
+             var fake, flash, cachePosition;
              //如果匹配中<!--fakesize:name|width|height-->开头的
              if ((fake = html.match(/<\!--\s*fakesize\:([0-9a-zA-Z_]+)\|(\d+)\|(\d+)\s*-->/))) {
                   //防止抖动
+                  cachePosition = element.style.position;
+                  cacheOpacity = element.style.opacity;
                   element.style.position = 'absolute';
                   element.style.opacity = 0;
                   element.innerHTML = html;
@@ -141,8 +142,8 @@
                       flash.height = fake[3];
 
                       //恢复原来状态
-                      element.style.position = 'relative';
-                      element.style.opacity = 1;
+                      element.style.position = cachePosition || 'relative';
+                      element.style.opacity = cacheOpacity || 1;
                    }, 100);
                } else {
                    //否则直接填充就是了
